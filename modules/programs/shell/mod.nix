@@ -55,7 +55,7 @@
               if command -v nixos-rebuild &>/dev/null; then
                 # NixOS: use host name directly (e.g., razorback)
                 cmd=(
-                  sudo nixos-rebuild switch
+                  nixos-rebuild switch --sudo
                   --flake "$HOME/.dotfiles''${flake_host:+#''${flake_host}}"
                   "''${extra_args[@]}"
                 )
@@ -159,6 +159,7 @@
             export GOBIN="$HOME/go/bin"
             export PATH="$GOBIN:$PATH"
             export PATH=$PATH:$HOME/.cargo/bin
+            export PATH=$PATH:$HOME/.local/bin
             export EDITOR="nvim"
             if [[ -x "$(command -v luarocks)" ]]; then
               eval "$(luarocks path)"

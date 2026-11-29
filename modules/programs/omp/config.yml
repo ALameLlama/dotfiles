@@ -3,20 +3,23 @@ providers:
     codeMode: "on"
   fetch: auto
 codexResets:
-  autoRedeem: "no"
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
 claudeResets:
-  autoRedeem: "no"
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "no"
 bash:
   allowCompoundCommands: false
 steeringMode: one-at-a-time
 tools:
   approvalMode: yolo
 modelRoles:
-  default: magpie/codex/gpt-6.1-sol:high
-  smol: magpie/codex/gpt-6-luna:medium
+  default: magpie/codex/gpt-6.2-sol
+  smol: magpie/codex/gpt-6-luna
   commit: magpie/codex/gpt-6-luna:low
-  slow: magpie/codex/gpt-6.1-sol:auto
   judge: openrouter/~typesafe/jev-latest
+  advisor: magpie/openrouter/~deepseek/deepseek-pro-latest
+  slow: magpie/codex/gpt-6.2-sol
 symbolPreset: nerd
 composer:
   shape: band
@@ -26,21 +29,31 @@ setupVersion: 3
 modelPresets:
   GPT:
     modelRoles:
-      default: magpie/codex/gpt-6.1-sol:high
-      smol: magpie/codex/gpt-6-luna:medium
+      default: magpie/codex/gpt-6.2-sol
+      smol: magpie/codex/gpt-6-luna
       commit: magpie/codex/gpt-6-luna:low
-      slow: magpie/codex/gpt-6.1-sol:auto
       judge: openrouter/~typesafe/jev-latest
+      slow: magpie/codex/gpt-6.2-sol
+      advisor: magpie/copilot/claude-opus-5.5
     defaultThinkingLevel: high
   DeepSeek:
     modelRoles:
-      default: openrouter/~deepseek/deepseek-pro-latest:high
-      smol: openrouter/~deepseek/deepseek-flash-latest:auto
+      default: openrouter/~deepseek/deepseek-pro-latest
+      smol: openrouter/~deepseek/deepseek-flash-latest
       commit: openrouter/~deepseek/deepseek-flash-latest:low
-      slow: openrouter/~deepseek/deepseek-pro-latest:auto
       judge: openrouter/~typesafe/jev-latest
+      slow: openrouter/~deepseek/deepseek-pro-latest
+      advisor: openrouter/google/gemini-4-neon
     defaultThinkingLevel: high
-defaultThinkingLevel: auto
+  Neon:
+    modelRoles:
+      default: magpie/agy-cli/gemini-4-neon
+      smol: magpie/agy-cli/gemini-4-hydrogen
+      commit: magpie/codex/gpt-6-luna
+      judge: openrouter/~typesafe/jev-latest
+      advisor: magpie/codex/gpt-6.2-sol
+    defaultThinkingLevel: auto
+defaultThinkingLevel: high
 dev:
   autoqaConsent: granted
 edit:
@@ -49,3 +62,17 @@ astGrep:
   enabled: false
 plan:
   defaultOnStartup: false
+retry:
+  waitForUsageReset: true
+task:
+  eager: preferred
+  enableEffort: true
+  enableLsp: false
+  maxRecursionDepth: 1
+  completionProbe: false
+telemetry:
+  otlpExportEnabled: false
+secrets:
+  enabled: true
+advisor:
+  enabled: true
