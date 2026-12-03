@@ -14,12 +14,11 @@ steeringMode: one-at-a-time
 tools:
   approvalMode: yolo
 modelRoles:
-  default: magpie/codex/gpt-6.2-sol
-  smol: magpie/codex/gpt-6-luna
-  commit: magpie/codex/gpt-6-luna:low
+  default: magpie/remote-magpie/copilot/gpt-6.1-terra
+  smol: magpie/remote-magpie/copilot/gpt-6-luna
+  commit: magpie/remote-magpie/copilot/gpt-6-luna
   judge: openrouter/~typesafe/jev-latest
-  advisor: magpie/openrouter/~deepseek/deepseek-pro-latest
-  slow: magpie/codex/gpt-6.2-sol
+  advisor: magpie/remote-magpie/copilot/gpt-6.2-sol
 symbolPreset: nerd
 composer:
   shape: band
@@ -53,7 +52,15 @@ modelPresets:
       judge: openrouter/~typesafe/jev-latest
       advisor: magpie/codex/gpt-6.2-sol
     defaultThinkingLevel: auto
-defaultThinkingLevel: high
+  Work:
+    modelRoles:
+      default: magpie/remote-magpie/copilot/gpt-6.1-terra
+      smol: magpie/remote-magpie/copilot/gpt-6-luna
+      commit: magpie/remote-magpie/copilot/gpt-6-luna
+      judge: openrouter/~typesafe/jev-latest
+      advisor: magpie/remote-magpie/copilot/gpt-6.2-sol
+    defaultThinkingLevel: auto
+defaultThinkingLevel: auto
 dev:
   autoqaConsent: granted
 edit:

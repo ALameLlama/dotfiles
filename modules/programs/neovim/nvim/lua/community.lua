@@ -88,9 +88,11 @@ return {
 
 	{ import = "astrocommunity.pack.typescript" },
 	{ import = "astrocommunity.pack.rust" },
-	{ import = "astrocommunity.pack.zig" },
+	-- { import = "astrocommunity.pack.zig" },
 	{ import = "astrocommunity.pack.yaml" },
 	{ import = "astrocommunity.pack.nix" },
+
+	{ import = "astrocommunity.pack.terraform" },
 
 	-- Scrolling
 	{ import = "astrocommunity.scrolling.nvim-scrollbar" },
