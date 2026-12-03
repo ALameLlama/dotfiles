@@ -23,6 +23,10 @@
       flake-file.url = "github:denful/flake-file";
       flake-parts.url = "github:hercules-ci/flake-parts";
       import-tree.url = "github:denful/import-tree";
+      magpie = {
+        url = "git+https://github.com/yetone/magpie-releases.git";
+        flake = false;
+      };
       home-manager = {
         url = "github:nix-community/home-manager";
         inputs.nixpkgs.follows = "nixpkgs";

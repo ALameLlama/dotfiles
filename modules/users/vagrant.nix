@@ -7,7 +7,8 @@
       git
       jujutsu
       neovim
-      opencode-omo
+      # opencode-omo
+      magpie
       shell
       tmux
       javascript-fnm

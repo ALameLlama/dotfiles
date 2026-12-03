@@ -1,18 +1,14 @@
-{ ... }:
+{ inputs, ... }:
 {
   flake.modules.homeManager.magpie =
     { config, lib, pkgs, ... }:
     let
-      magpie = pkgs.callPackage ./_package.nix { };
+      magpie = pkgs.callPackage "${inputs.magpie}/nix/package.nix" {
+        sources = builtins.fromJSON (builtins.readFile "${inputs.magpie}/nix/sources.json");
+        cli = true;
+      };
     in
     {
-      imports = [ ../shell/_updates.nix ];
-
-      dotfiles.updates.magpie.command = ''
-        ${pkgs.python3}/bin/python3 ${./_update.py} \
-          "$HOME/.dotfiles/modules/programs/magpie/_sources.json" || return 1
-      '';
-
       home.packages = [ magpie ];
 
       systemd.user.services.magpie = {
