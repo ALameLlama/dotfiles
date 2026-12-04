@@ -4,21 +4,22 @@ providers:
   fetch: auto
 codexResets:
   autoRedeem5h: "no"
-  autoRedeemWeekly: "no"
+  autoRedeemWeekly: "yes"
 claudeResets:
   autoRedeem5h: "no"
-  autoRedeemWeekly: "no"
+  autoRedeemWeekly: "yes"
 bash:
   allowCompoundCommands: false
 steeringMode: one-at-a-time
 tools:
   approvalMode: yolo
 modelRoles:
-  default: magpie/remote-magpie/copilot/gpt-6.1-terra
-  smol: magpie/remote-magpie/copilot/gpt-6-luna
-  commit: magpie/remote-magpie/copilot/gpt-6-luna
+  default: magpie/codex/gpt-6.2-sol
   judge: openrouter/~typesafe/jev-latest
-  advisor: magpie/remote-magpie/copilot/gpt-6.2-sol
+  smol: magpie/codex/gpt-6-luna
+  commit: magpie/codex/gpt-6-luna:low
+  slow: magpie/codex/gpt-6.2-sol
+  advisor: magpie/copilot/claude-opus-5.5
 symbolPreset: nerd
 composer:
   shape: band
