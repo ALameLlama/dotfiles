@@ -19,7 +19,7 @@ modelRoles:
   smol: magpie/codex/gpt-6-luna
   commit: magpie/codex/gpt-6-luna:low
   slow: magpie/codex/gpt-6.2-sol
-  advisor: magpie/copilot/claude-opus-5.5
+  advisor: magpie/codex/gpt-6.2-astra
 symbolPreset: nerd
 composer:
   shape: band
@@ -84,3 +84,5 @@ secrets:
   enabled: true
 advisor:
   enabled: true
+extensions:
+  - ~/.local/lib/node_modules/billion-context/dist/agent/omp-native.js
