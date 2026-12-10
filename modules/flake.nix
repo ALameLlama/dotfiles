@@ -36,10 +36,6 @@
         url = "github:AminBlg/SimpleEnglish";
         flake = false;
       };
-      caveman = {
-        url = "github:JuliusBrussee/caveman";
-        flake = false;
-      };
     };
     outputs = "dendritic";
   };
